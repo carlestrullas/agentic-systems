@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this repo is
 
-A collection of self-contained, educational examples of LLM agent systems, organised **by framework** (currently only `crew_ai/`). Each example is its own independent Python project with its own venv, dependencies and `.env`. There is no root-level build, no shared package, no linter config and no test suite (the `tests/` folders in CrewAI projects contain only `.gitkeep`). Verifying a change means running the example.
+A collection of self-contained, educational examples of LLM agent systems, organised **by framework** (`crew_ai/` and `from_scratch/`). Each example is its own independent Python project with its own venv, dependencies and `.env`. There is no root-level build, no shared package, no linter config and no test suite (the `tests/` folders in CrewAI projects contain only `.gitkeep`). Verifying a change means running the example.
 
 The READMEs form a strict hierarchy: the root `README.md` lists frameworks, `crew_ai/README.md` holds the learning path, shared setup and conventions, and each example's `README.md` explains only its own code. Adding an example should only touch its framework README (add a row to the learning path table, and to "Core concepts" if it introduces a new idea). The root README's example count and coverage summary may also need updating.
 
@@ -27,7 +27,7 @@ The default model is local Ollama (`MODEL=ollama/llama3.1:8b`). Knowledge and me
 
 ## Shared-file invariants (important)
 
-- **`llm.py` is byte-identical in every example** (15 copies, including `src/<pkg>/llm.py` in CLI projects). If you change one, copy it to all of them and confirm with `find . -name llm.py -exec md5 -r {} \;`. It exposes `build_llm(model, temperature)`, which validates Ollama reachability, pulled model and provider API keys and exits with an actionable `SystemExit`, and `get_llm()`, an `lru_cache`d version for flows.
+- **`llm.py` is byte-identical in every example of a framework** (15 CrewAI copies, including `src/<pkg>/llm.py` in CLI projects; `from_scratch/` has its own LiteLLM-based version). If you change one, copy it to all of them and confirm with `find . -name llm.py -exec md5 -r {} \;`. It exposes `build_llm(model, temperature)`, which validates Ollama reachability, pulled model and provider API keys and exits with an actionable `SystemExit`, and `get_llm()`, an `lru_cache`d version for flows.
 - **`knowledge_setup.py` is identical** in `knowledge_sources/` and `docs_assistant/`. It must be imported **before anything from `crewai`**, because it sets `CREWAI_STORAGE_DIR` (a per-example/script/embedder ChromaDB store) and CrewAI reads that only at import time.
 - `.env.example` lists every variable an example reads, with `REPLACE_ME` placeholders. `llm.py` treats `REPLACE_ME` as unset. Copy an existing `.env.example` as the base for new examples.
 
